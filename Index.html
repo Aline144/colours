@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hex Color Generator</title>
+
+    <!-- Font Awesome icon library -->
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+        /* Basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Center all content on the screen */
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+        }
+
+        /* Main area whose background color will change */
+        section {
+            width: min(90%, 700px);
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            padding: 32px;
+            border-radius: 20px;
+            background-color: #2f7df6;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.3s ease;
+            text-align: center;
+        }
+
+        /* Box that displays the current hex code */
+        .color-box {
+            background: rgba(255, 255, 255, 0.9);
+            color: #111;
+            padding: 18px 28px;
+            border-radius: 14px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Heading style */
+        h1 {
+            color: white;
+            font-size: 2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Description text */
+        p {
+            color: white;
+            font-size: 1rem;
+        }
+
+        /* Button style */
+        button {
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            background: #111;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+<!-- Main section of the page -->
+<section id="colorSection">
+    <h1>Hex Color Generator</h1>
+    <p>Click the button to generate a random color.</p>
+
+    <!-- Box that shows the current hexadecimal value -->
+    <div class="color-box" id="colorCode">#2F7DF6</div>
+
+    <!-- Button that triggers the color change -->
+    <button id="changeColorBtn">
+        <i class="fa-solid fa-palette"></i>
+        Change Color
+    </button>
+</section>
+
+<script>
+    // Generate random number in range from 0 to max-1
+    function getRandomNumber(max) {
+        return Math.floor(Math.random() * max);
+    }
+
+    // Array containing the 16 valid hexadecimal characters
+    const hexCharacters = [
+        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+        'A', 'B', 'C', 'D', 'E', 'F'
+    ];
+
+    // Select elements from the page
+    const colorSection = document.getElementById('colorSection');
+    const colorCode = document.getElementById('colorCode');
+    const changeColorBtn = document.getElementById('changeColorBtn');
+
+    // Add click event listener to the button using an arrow function
+    changeColorBtn.addEventListener('click', () => {
+        // Start the string with the # symbol
+        let hexColor = '#';
+
+        // Build the 6-character hexadecimal color
+        for (let i = 0; i < 6; i++) {
+            const randomIndex = getRandomNumber(hexCharacters.length);
+            hexColor += hexCharacters[randomIndex];
+        }
+
+        // Apply the new color as the background of the section
+        colorSection.style.backgroundColor = hexColor;
+
+        // Display the current hex code on the screen
+        colorCode.textContent = hexColor;
+    });
+</script>
+</body>
+</html>
